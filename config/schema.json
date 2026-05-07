@@ -1,0 +1,55 @@
+{
+  "database": "sales_dw",
+  "dialect": "mysql",
+  "tables": [
+    {
+      "name": "users",
+      "comment": "用户维度表",
+      "primary_key": "user_id",
+      "columns": [
+        {"name": "user_id", "type": "bigint", "semantic_type": "id", "comment": "用户 ID", "common": true},
+        {"name": "city", "type": "varchar", "semantic_type": "category", "comment": "用户城市", "common": true, "sample_values": ["北京", "上海", "广州", "深圳"]},
+        {"name": "channel", "type": "varchar", "semantic_type": "category", "comment": "注册渠道", "common": true, "sample_values": ["自然流量", "抖音", "小红书", "搜索广告"]},
+        {"name": "created_at", "type": "timestamp", "semantic_type": "time", "comment": "注册时间", "common": true}
+      ]
+    },
+    {
+      "name": "orders",
+      "comment": "订单事实表",
+      "primary_key": "order_id",
+      "columns": [
+        {"name": "order_id", "type": "bigint", "semantic_type": "id", "comment": "订单 ID", "common": true},
+        {"name": "user_id", "type": "bigint", "semantic_type": "id", "comment": "用户 ID", "common": true},
+        {"name": "pay_amount", "type": "decimal", "semantic_type": "measure", "comment": "支付金额", "common": true},
+        {"name": "order_status", "type": "varchar", "semantic_type": "category", "comment": "订单状态", "common": true, "sample_values": ["PAID", "UNPAID", "CANCELLED", "REFUNDED"]},
+        {"name": "pay_time", "type": "timestamp", "semantic_type": "time", "comment": "支付时间", "common": true}
+      ]
+    },
+    {
+      "name": "products",
+      "comment": "商品维度表",
+      "primary_key": "product_id",
+      "columns": [
+        {"name": "product_id", "type": "bigint", "semantic_type": "id", "comment": "商品 ID", "common": true},
+        {"name": "product_name", "type": "varchar", "semantic_type": "text", "comment": "商品名称", "common": true},
+        {"name": "category_name", "type": "varchar", "semantic_type": "category", "comment": "品类名称", "common": true, "sample_values": ["手机", "家电", "美妆", "服饰"]}
+      ]
+    },
+    {
+      "name": "order_items",
+      "comment": "订单明细表",
+      "primary_key": "item_id",
+      "columns": [
+        {"name": "item_id", "type": "bigint", "semantic_type": "id", "comment": "明细 ID", "common": true},
+        {"name": "order_id", "type": "bigint", "semantic_type": "id", "comment": "订单 ID", "common": true},
+        {"name": "product_id", "type": "bigint", "semantic_type": "id", "comment": "商品 ID", "common": true},
+        {"name": "quantity", "type": "integer", "semantic_type": "measure", "comment": "购买件数", "common": true}
+      ]
+    }
+  ],
+  "relationships": [
+    {"left_table": "users", "left_column": "user_id", "right_table": "orders", "right_column": "user_id", "type": "one_to_many"},
+    {"left_table": "orders", "left_column": "order_id", "right_table": "order_items", "right_column": "order_id", "type": "one_to_many"},
+    {"left_table": "products", "left_column": "product_id", "right_table": "order_items", "right_column": "product_id", "type": "one_to_many"}
+  ]
+}

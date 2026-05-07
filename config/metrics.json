@@ -1,0 +1,37 @@
+{
+  "metrics": [
+    {
+      "name": "GMV",
+      "aliases": ["成交额", "销售额", "支付金额", "交易额", "总销售额"],
+      "expression": "SUM(orders.pay_amount)",
+      "base_table": "orders",
+      "required_columns": ["orders.pay_amount", "orders.pay_time"],
+      "default_time_column": "orders.pay_time",
+      "default_filters": ["orders.order_status = 'PAID'"],
+      "groupable": true,
+      "trendable": true
+    },
+    {
+      "name": "订单数",
+      "aliases": ["下单量", "成交单数", "支付订单数"],
+      "expression": "COUNT(DISTINCT orders.order_id)",
+      "base_table": "orders",
+      "required_columns": ["orders.order_id", "orders.pay_time"],
+      "default_time_column": "orders.pay_time",
+      "default_filters": ["orders.order_status = 'PAID'"],
+      "groupable": true,
+      "trendable": true
+    },
+    {
+      "name": "购买件数",
+      "aliases": ["销量", "商品销量", "销售件数"],
+      "expression": "SUM(order_items.quantity)",
+      "base_table": "order_items",
+      "required_columns": ["order_items.quantity", "orders.pay_time"],
+      "default_time_column": "orders.pay_time",
+      "default_filters": ["orders.order_status = 'PAID'"],
+      "groupable": true,
+      "trendable": true
+    }
+  ]
+}

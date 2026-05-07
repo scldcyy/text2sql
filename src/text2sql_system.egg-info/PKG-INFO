@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: text2sql-system
+Version: 0.1.0
+Summary: A prototype pipeline for generating validated NL-SQL cases from business metadata.
+Requires-Python: >=3.10
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Provides-Extra: mysql
+Requires-Dist: PyMySQL>=1.1.0; extra == "mysql"

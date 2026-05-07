@@ -1,0 +1,109 @@
+{
+  "summary": {
+    "total": 72,
+    "succeeded": 72,
+    "failed": 0,
+    "success_rate": 1.0,
+    "avg_latency_ms": 9.94,
+    "max_latency_ms": 28,
+    "avg_result_row_count": 5.0
+  },
+  "by_question_type": {
+    "conditional_aggregation": {
+      "total": 15,
+      "succeeded": 15,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "conditional_filter": {
+      "total": 18,
+      "succeeded": 18,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "detail_query": {
+      "total": 6,
+      "succeeded": 6,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "group_by_dimension": {
+      "total": 3,
+      "succeeded": 3,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "metric_total": {
+      "total": 9,
+      "succeeded": 9,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "ratio_analysis": {
+      "total": 6,
+      "succeeded": 6,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "time_trend": {
+      "total": 12,
+      "succeeded": 12,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "top_k": {
+      "total": 3,
+      "succeeded": 3,
+      "failed": 0,
+      "success_rate": 1.0
+    }
+  },
+  "by_difficulty": {
+    "L1": {
+      "total": 24,
+      "succeeded": 24,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "L2": {
+      "total": 27,
+      "succeeded": 27,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "L3": {
+      "total": 15,
+      "succeeded": 15,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "L4": {
+      "total": 6,
+      "succeeded": 6,
+      "failed": 0,
+      "success_rate": 1.0
+    }
+  },
+  "by_metric": {
+    "GMV": {
+      "total": 37,
+      "succeeded": 37,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "订单数": {
+      "total": 28,
+      "succeeded": 28,
+      "failed": 0,
+      "success_rate": 1.0
+    },
+    "购买件数": {
+      "total": 7,
+      "succeeded": 7,
+      "failed": 0,
+      "success_rate": 1.0
+    }
+  },
+  "error_summary": {},
+  "failed_cases": []
+}
