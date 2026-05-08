@@ -14,7 +14,6 @@ text2sql-generate = "text2sql_system.cli.generate_cases:main"
 text2sql-execute = "text2sql_system.cli.execute_cases:main"
 text2sql-report-execution = "text2sql_system.cli.report_execution:main"
 text2sql-search = "text2sql_system.cli.search_cases:main"
-text2sql-reuse = "text2sql_system.cli.reuse_sql:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
